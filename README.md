@@ -7,11 +7,11 @@
 - Tên build: `v1.17 Duc211`
 - Nền tảng: ESP32-S3 / Arduino
 - Bo mạch mục tiêu: `S3_supermini_madara`
-- Màn hình: ST7789, 172 x 320
+- Màn hình: nhiểu cỡ màn hình
 - Điều khiển: 3 nút vật lý `UP / DOWN / OK`
 - Dung lượng flash: 4 MB
 - Hỗ trợ RGB LED, buzzer, Grove/I2C, UART, SPI và các module mở rộng
-- Firmware sẵn có: `Bruce-S3_supermini_madara.bin`
+- Firmware sẵn có: `Bruce-S3_supermini_madara_XXX.bin`
 
 Dự án gốc và tài liệu chính thức:
 
@@ -26,7 +26,7 @@ Dự án gốc và tài liệu chính thức:
 | Phần | Bruce gốc | Bản Madara này |
 |---|---|---|
 | Phần cứng hỗ trợ | Nhiều board và thiết bị khác nhau | Chỉ build mặc định cho `S3_supermini_madara` |
-| Màn hình | Phụ thuộc từng board | ST7789 172 x 320, xoay 1 |
+| Màn hình | Phụ thuộc từng board | nhiều cỡ màn hình |
 | Nút bấm | Phụ thuộc giao diện của từng board | 3 nút: UP = GPIO 3, DOWN = GPIO 2, OK = GPIO 1 |
 | Flash | Phân vùng tùy từng board | Partition riêng cho 4 MB |
 | Tên build | Theo nhãn phiên bản Bruce gốc | `v1.17 Duc211` |
@@ -38,7 +38,7 @@ Bản này được thu gọn sang một phần cứng duy nhất và bỏ một
 
 ### Bổ sung và thay đổi cụ thể
 
-- Thêm menu **BW16** với quét Wi-Fi, chọn mạng mục tiêu, Bad BLE, Evil Portal và ghi log thông tin thu thập qua UART.
+- Thêm menu **BW16** với quét Wi-Fi, chọn mạng mục tiêu, Bad BLE, Evil Portal (fw dùng của @uchiha-madara-02).
 - Thêm đọc/ghi thời gian **DS3231** và các chức năng kiểm tra đồng hồ trong phần cài đặt.
 - Giữ lại các biến thể phát triển trong nguồn, như menu spectrum/attack cũ khi build vẫn bao gồm.
 - Thêm giao diện 3 nút phù hợp với bo mạch, không phụ thuộc bàn phím vật lý đầy đủ.
@@ -46,7 +46,7 @@ Bản này được thu gọn sang một phần cứng duy nhất và bỏ một
 - Điều chỉnh màn hình, đèn RGB, buzzer, bus I2C, SPI, UART, RF, IR và thẻ nhớ SD.
 - Xây dựng với Arduino framework và thư viện FastLED cho LED RGB.
 
-Một số module có trong Bruce gốc có thể không được kích hoạt trong bản này vì đã bị loại bỏ hoặc không phù hợp với flash 4 MB, ví dụ: Ethernet, FM, GPS, LoRa và WireGuard.
+Một số module có trong Bruce gốc có thể không được kích hoạt trong bản này vì đã bị loại bỏ hoặc không phù hợp với flash 4 MB: Ethernet, FM, GPS, LoRa, WireGuard, TCP Listen/Client, SSH, Ble Suite.
 
 ## Cấu hình phần cứng mặc định
 
@@ -79,53 +79,21 @@ UART mặc định dùng TX `4`, RX `5`. Bus SPI chung dùng SCLK `10`, MISO `8`
 
 ### Dùng firmware `.bin` có sẵn
 
-Tải `Bruce-S3_supermini_madara.bin`, sau đó nạp bằng `esptool.py`:
+Tải `Bruce-S3_supermini_madara_XXX.bin`, sau đó nạp bằng `esptool.py`:
 
 ```bash
 esptool.py --chip esp32s3 --port COM5 erase_flash
-esptool.py --chip esp32s3 --port COM5 write_flash 0x0 Bruce-S3_supermini_madara.bin
+esptool.py --chip esp32s3 --port COM5 write_flash 0x0 Bruce-S3_supermini_madara_XXX.bin
 ```
 
 Trên Linux/macOS:
 
 ```bash
 esptool.py --chip esp32s3 --port /dev/ttyACM0 erase_flash
-esptool.py --chip esp32s3 --port /dev/ttyACM0 write_flash 0x0 Bruce-S3_supermini_madara.bin
+esptool.py --chip esp32s3 --port /dev/ttyACM0 write_flash 0x0 Bruce-S3_supermini_madara_XXX.bin
 ```
 
 Thay `COM5` hoặc `/dev/ttyACM0` bằng cổng serial thực tế.
-
-### Build từ mã nguồn
-
-Yêu cầu:
-
-- [PlatformIO](https://platformio.org/)
-- Python 3
-- Git
-
-Tải phụ thuộc và build:
-
-```bash
-pio run -e S3_supermini_madara
-```
-
-Nạp trực tiếp:
-
-```bash
-pio run -e S3_supermini_madara -t upload
-```
-
-Chọn cổng serial nếu cần:
-
-```bash
-pio run -e S3_supermini_madara -t upload --upload-port /dev/ttyACM0
-```
-
-File `.bin` sau khi build thường nằm trong:
-
-```text
-.pio/build/S3_supermini_madara/firmware.bin
-```
 
 ## Các tính năng chính
 
@@ -144,18 +112,6 @@ Bản này kế thừa các nhóm tính năng Bruce gốc phù hợp với phầ
 - Tính năng BW16 riêng cho firmware Madara
 
 Danh sách có thể thay đổi tùy build và phần cứng kết nối. Menu của thiết bị là nguồn xác thực cuối cùng cho các tính năng đang hoạt động.
-
-## Cấu trúc quan trọng
-
-```text
-boards/S3_supermini_madara/       Cấu hình và GPIO của board
-boards/_jsonfiles/                JSON/pin variant của ESP32
-src/core/menu_items/BW16Menu.cpp  Tính năng menu BW16
-src/core/ds3231_clock.cpp         Đọc/ghi đồng hồ DS3231
-platformio.ini                    Env và framework chung
-custom_4Mb_madara.csv             Partition table 4 MB
-Bruce-S3_supermini_madara.bin     Binary đã build
-```
 
 ## Giấy phép và nguồn truyền thông
 
