@@ -1,7 +1,5 @@
 # Bruce - Bản Madara cho S3 SuperMini
 
-![Bruce Main Menu](./media/pictures/bruce_banner.jpg)
-
 Đây là bản firmware Bruce đã được tùy biến cho **ESP32-S3 SuperMini Madara**, không phải bản build đa board của dự án Bruce chính thức.
 
 - Tên build: `v1.17 Duc211`
@@ -35,6 +33,17 @@ Dự án gốc và tài liệu chính thức:
 | Phân bố chân | Độc lập theo từng board | Cấu hình cố định theo S3 SuperMini Madara |
 
 Bản này được thu gọn sang một phần cứng duy nhất và bỏ một số board/module để tiết kiệm dung lượng flash. Một số thay đổi nằm ngoài nhánh Bruce gốc, vì vậy cần xem lịch sử git trước khi nâng cấp trực tiếp từ branch gốc.
+
+## FW cho từng cỡ màn hình
+
+| Màn hình | flash file có đuôi | Note (nếu có) |
+|---|---|
+| Màn 0,96" LCD | *_096.bin | Chữ nhỏ quá khó đọc :) |
+| Màn 1,14" LCD | *_114.bin | Cũng ổn |
+| Màn 1,47" LCD | *_147.bin | Tạm được |
+| Màn 1,54" LCD | *_154.bin | Animation ở ngoài menu chính có thể không mượt |
+| Màn 1,69" LCD| *_169.bin | Như màn 1,54"
+| Màn 1,9"| *_19.bin | Không khác màn 1,47" là bao |
 
 ### Bổ sung và thay đổi cụ thể
 
