@@ -42,7 +42,7 @@ Bản này được thu gọn sang một phần cứng duy nhất và bỏ một
 | Màn 1,14" LCD | *_114.bin | Cũng ổn |
 | Màn 1,47" LCD | *_147.bin | Tạm được |
 | Màn 1,54" LCD | *_154.bin | Animation ở ngoài menu chính có thể không mượt |
-| Màn 1,69" LCD| *_169.bin | Như màn 1,54"
+| Màn 1,69" LCD| *_169.bin | Animation như màn 1,54" |
 | Màn 1,9"| *_19.bin | Không khác màn 1,47" là bao |
 
 ### Bổ sung và thay đổi cụ thể
