@@ -37,7 +37,7 @@ Bản này được thu gọn sang một phần cứng duy nhất và bỏ một
 ## FW cho từng cỡ màn hình
 
 | Màn hình | flash file có đuôi | Note (nếu có) |
-|---|---|
+|---|---|---|
 | Màn 0,96" LCD | *_096.bin | Chữ nhỏ quá khó đọc :) |
 | Màn 1,14" LCD | *_114.bin | Cũng ổn |
 | Màn 1,47" LCD | *_147.bin | Tạm được |
